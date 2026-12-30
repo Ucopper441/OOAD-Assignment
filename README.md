@@ -1,10 +1,18 @@
 # ITMS starter
 
-Open the folder containing src. Use JDK 21 or newer. In a terminal in this folder run
+Use JDK 25 with JAVA_HOME pointing to the JDK. Open the folder containing pom.xml.
+The included Maven Wrapper downloads Maven, JavaFX 25.0.2 and JUnit 5 on first use.
+You need internet access for the first build and a graphical desktop to launch the app.
 
-    javac --release 21 -d out -sourcepath src src/Main.java
-    java -cp out Main
+| Task | Windows PowerShell | Linux or macOS |
+| --- | --- | --- |
+| Check JDK | .\mvnw.cmd -v | ./mvnw -v |
+| Build and test | .\mvnw.cmd clean verify | ./mvnw clean verify |
+| Launch JavaFX | .\mvnw.cmd javafx:run | ./mvnw javafx:run |
 
+Keep Java sources in src and JUnit tests in test with matching package paths.
+Place CSS and FXML alongside their views in src/view. Maven copies them to the classpath.
+Import pom.xml as a Maven project in your IDE. No separate JavaFX SDK is required.
 Select Company Supervisor - Mr Wong and preview the account to see Ali.
 Ms Lim has no interns. Siti has a pending application for the full Developer position.
 Data resets when you close the app. Use the same user objects from DataStore.getInstance() throughout.

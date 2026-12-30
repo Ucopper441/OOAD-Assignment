@@ -1,23 +1,43 @@
 package view;
 
-import javax.swing.*;
-import java.awt.*;
-import model.*;
-import data.DataStore;
 import controller.CompanySupervisorController;
+import data.DataStore;
+import javafx.geometry.Insets;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import model.CompanySupervisor;
+import model.Placement;
+import model.User;
 
-public class RoleSelection extends JPanel {
+public class RoleSelection extends VBox {
+    private final Label details = new Label();
+
     public RoleSelection() {
-        setLayout(new BorderLayout(12, 16));
-        setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
-        JLabel title = new JLabel("Industrial Training Management System");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 19f));
-        add(title, BorderLayout.NORTH);
-        JComboBox<User> accounts = new JComboBox<>(DataStore.getInstance().users.toArray(User[]::new));
-        add(accounts, BorderLayout.CENTER);
-        JButton open = new JButton("Preview sample account");
-        open.addActionListener(e -> preview((User) accounts.getSelectedItem()));
-        add(open, BorderLayout.SOUTH);
+        super(16);
+        setPadding(new Insets(36));
+        getStylesheets().add(RoleSelection.class.getResource("role-selection.css").toExternalForm());
+
+        Label title = new Label("Industrial Training Management System");
+        title.getStyleClass().add("title");
+        title.setWrapText(true);
+
+        ComboBox<User> accounts = new ComboBox<>();
+        accounts.getItems().setAll(DataStore.getInstance().users);
+        accounts.getSelectionModel().selectFirst();
+        accounts.setMaxWidth(Double.MAX_VALUE);
+        Label prompt = new Label("Select a role and sample account");
+        prompt.setLabelFor(accounts);
+
+        Button open = new Button("Preview sample account");
+        open.setDefaultButton(true);
+        open.disableProperty().bind(accounts.valueProperty().isNull());
+        open.setOnAction(event -> preview(accounts.getValue()));
+        accounts.setOnAction(event -> details.setText(""));
+        details.setWrapText(true);
+        details.getStyleClass().add("details");
+        getChildren().addAll(title, prompt, accounts, open, details);
     }
 
     // Replace the previews with each team member's dashboard.
@@ -30,6 +50,6 @@ public class RoleSelection extends JPanel {
         } else {
             message += "\nDashboard coming soon";
         }
-        JOptionPane.showMessageDialog(this, message);
+        details.setText(message);
     }
 }
