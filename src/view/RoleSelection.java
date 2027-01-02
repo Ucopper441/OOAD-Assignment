@@ -3,12 +3,15 @@ package view;
 import controller.CompanySupervisorController;
 import data.DataStore;
 import javafx.geometry.Insets;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import model.CompanySupervisor;
 import model.Placement;
+import model.Student;
 import model.User;
 
 public class RoleSelection extends VBox {
@@ -42,6 +45,13 @@ public class RoleSelection extends VBox {
 
     // Replace the previews with each team member's dashboard.
     private void preview(User user) {
+        if (user instanceof Student student) {
+            Stage stage = new Stage();
+            stage.setTitle("ITMS - Student Dashboard (" + student.getName() + ")");
+            stage.setScene(new Scene(new StudentDashboard(student), 640, 520));
+            stage.show();
+            return;
+        }
         String message = user.toString();
         if (user instanceof CompanySupervisor supervisor) {
             var placements = new CompanySupervisorController().getPlacements(supervisor);

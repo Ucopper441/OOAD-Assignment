@@ -1,6 +1,8 @@
 package model;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public class Placement {
     private final Application application;
@@ -34,5 +36,29 @@ public class Placement {
             throw new IllegalArgumentException("Only the assigned supervisor can evaluate");
         if (evaluation != null) throw new IllegalStateException("Already evaluated");
         evaluation = Objects.requireNonNull(result);
+    }
+
+    public WeeklyReport submitReport(int week, String summary) {
+        if (week < 1) {
+            throw new IllegalArgumentException("Week number must be 1 or greater.");
+        }
+        if (summary == null || summary.isBlank()) {
+            throw new IllegalArgumentException("Report summary cannot be empty.");
+        }
+        for (int i = 0; i < reports.size(); i++) {
+            WeeklyReport existing = reports.get(i);
+            if (existing.week() == week) {
+                if (existing.status() != WeeklyReport.Status.REVISION_REQUIRED) {
+                    throw new IllegalStateException(
+                            "Week " + week + " report already exists and is not marked for revision.");
+                }
+                WeeklyReport revised = new WeeklyReport(week, summary.trim(), WeeklyReport.Status.PENDING, "");
+                reports.set(i, revised);
+                return revised;
+            }
+        }
+        WeeklyReport report = new WeeklyReport(week, summary.trim(), WeeklyReport.Status.PENDING, "");
+        reports.add(report);
+        return report;
     }
 }
